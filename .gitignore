@@ -1,0 +1,14 @@
+# dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# secrets: never commit real environment files (.env.example IS committed)
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
+Thumbs.db
+*.log

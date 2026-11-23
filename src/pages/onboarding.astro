@@ -1,0 +1,6 @@
+---
+import Centered from '../layouts/Centered.astro';
+import Onboarding from '../components/Onboarding.vue';
+export const prerender = false; // server-rendered so the middleware can check the session
+---
+<Centered title="Get started · VasPro" wide><Onboarding client:load /></Centered>

@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppShell from '../../components/AppShell.vue';
+export const prerender = false; // catch-all: /app/bulk-sms, /app/contacts, ... all load the same shell
+---
+<Base title="Dashboard · VasPro"><AppShell client:only="vue" /></Base>

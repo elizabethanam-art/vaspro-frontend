@@ -1,0 +1,25 @@
+---
+import Base from './Base.astro';
+// art: path to the panel illustration; formWidth: form column width in px (from the design)
+// top: true = form starts 82px from the top (signup); default = vertically centered (login)
+const { title, art, formWidth = 475, top = false } = Astro.props;
+
+/* Figma measurements (1440 x 1024 frame), implemented in global.css:
+   panel 724 wide | logo 51px at top 88 / left 85 | "VasPro." Poppins 700 22px
+   h2 Poppins 800 40px, top 204 / left 83 | p 16px, top 332, 80% opacity
+   illustration at left 75 / top 410 | form column 475 wide, "Create Your Account" at top 82 */
+---
+<Base title={title}>
+  <main class="split">
+    <aside class="panel">
+      <div class="brand"><img src="/logo-white.svg" alt="" /><span>VasPro.</span></div>
+      <h2>Simplify Management<br />with Our Dashboard.</h2>
+      <p>Simplify your business management with our user friendly simple admin dashboard.</p>
+      {art && <img class="art" src={art} alt="" />}
+    </aside>
+    <section class:list={['pane', { top }]}>
+      <div class="blob a"></div><div class="blob b"></div>
+      <div class="card" style={`max-width:${formWidth}px`}><slot /></div>
+    </section>
+  </main>
+</Base>
