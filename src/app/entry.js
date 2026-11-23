@@ -5,7 +5,8 @@ const soon = () => import('./views/Placeholder.vue');
 const routes = [
   { path: '/', component: () => import('./views/Overview.vue'), meta: { title: 'Home page' } },
   { path: '/guide/products', component: () => import('./views/Products.vue'), meta: { title: 'Guide' } },
-  { path: '/services', component: () => import('./views/Services.vue'), meta: { title: 'Channels' } },
+  { path: '/guide/channels', redirect: '/guide/products?tab=selected' },
+  { path: '/services', redirect: '/guide/products?tab=selected' }, // old URL
   { path: '/guide', component: () => import('./views/Guide.vue'), meta: { title: 'Guide' } },
   { path: '/bulk-sms', component: () => import('./views/BulkSms.vue'), meta: { title: 'Bulk SMS' } },
   { path: '/contacts', component: () => import('./views/Contacts.vue'), meta: { title: 'Contacts' } },

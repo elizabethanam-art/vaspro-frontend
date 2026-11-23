@@ -1,4 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
+import axios from 'axios';
 
 const PROTECTED = ['/app', '/onboarding'];
 const API = (import.meta.env.API_URL ?? process.env.API_URL ?? '').replace(/\/$/, '');
@@ -12,8 +13,8 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
 
   const token = ctx.cookies.get('vaspro_session')?.value;
   if (token) {
-    const r = await fetch(`${API}/v1/auth/sessions`, { headers: { authorization: `Bearer ${token}` } }).catch(() => null);
-    if (r?.ok) return next();
+    const r = await axios.get(`${API}/v1/auth/sessions`, { headers: { authorization: `Bearer ${token}` }, validateStatus: () => true, timeout: 10000 }).catch(() => null);
+    if (r && r.status >= 200 && r.status < 300) return next();
     if (r?.status === 401) ctx.cookies.delete('vaspro_session', { path: '/' });
   }
   return ctx.redirect('/login');

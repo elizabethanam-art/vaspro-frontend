@@ -8,11 +8,14 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/node": "^9.0.0",
-    "@astrojs/vue": "^5.0.0",
-    "astro": "^5.0.0",
+    "@astrojs/vercel": "^11.0.22",
+    "@astrojs/vue": "^7.0.0",
+    "@tailwindcss/postcss": "^4.2.0",
+    "astro": "^7.4.0",
+    "axios": "^1.16.1",
+    "qrcode": "^1.5.4",
+    "tailwindcss": "^4.2.0",
     "vue": "^3.5.0",
-    "vue-router": "^4.4.0",
-    "qrcode": "^1.5.4"
+    "vue-router": "^5.1.0"
   }
 }

@@ -1,34 +1,50 @@
 <script setup>
-// Products (Figma): "Selected Products" / "Available products". Each product maps onto the account's service catalogue
+// One page, two tabs (Figma). "Selected Products" is headed "Channels" (what the account already uses: SMS, Emails, ...);
+// "Available products" is headed "Products" (what it can request). Everything maps onto the account's service catalogue
 // (GET /v1/accounts/tenants/{id}/services); "Request Product" = PUT .../services/{code}, "Remove" = DELETE.
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, watch, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
 import Icon from '../../components/DashIcon.vue';
 import { tenant, services, loadAccount, setServices } from '../../lib/account';
 import { messageFor } from '../../lib/errors';
+import { PRODUCTS, isProductService } from '../../lib/catalog';
 
-// `match` picks catalogue entries by code/name. Only the Payments text is from the design; the other texts are placeholders.
-const PRODUCTS = [
-  { key: 'payments', title: 'Payments', icon: 'payments', tone: 'pink', match: ['collection', 'payout', 'payment'], text: 'Manage your payment services and integrations to make collecting and processing customer payments simple.' },
-  { key: 'surveys', title: 'Surveys', icon: 'survey', tone: 'mauve', match: ['survey'], text: 'Create surveys and collect feedback from your customers.' },
-  { key: 'rewards', title: 'Rewards', icon: 'gift', tone: 'peach', match: ['reward'], text: 'Reward your customers with airtime and data.' },
-  { key: 'campaigns', title: 'Campaigns', icon: 'team', tone: 'blue', match: ['campaign'], text: 'Plan and run messaging campaigns for your audience.' },
-  { key: 'premium', title: 'Premium Services', icon: 'badge', tone: 'sage', match: ['premium'], text: 'Get access to premium services for your business.' },
-  { key: 'contacts', title: 'Contacts', icon: 'idcard', tone: 'slate', match: ['contact'], text: 'Import and manage your contacts and groups.' },
+// Channels = catalogue services that aren't part of a product. Known ones get their design icon/title/text.
+const CHANNELS = [
+  { match: 'sms', title: 'SMS', icon: 'sms', text: 'Send and receive text messages to reach your customers instantly.' },
+  { match: 'email', title: 'Emails', icon: 'mail', text: 'Send emails and newsletters to keep your customers informed.' },
+  { match: 'whatsapp', title: 'WhatsApp', icon: 'whatsapp', text: 'Chat with your customers on WhatsApp.' },
+  { match: 'telegram', title: 'Telegram', icon: 'telegram', text: 'Reach your customers on Telegram.' },
 ];
+const TONES = ['pink', 'mauve', 'peach', 'blue', 'sage', 'slate'];
 
-const tab = ref('available');
+const route = useRoute();
+const tab = ref(route.query.tab === 'selected' ? 'selected' : 'available');
+watch(() => route.query.tab, (t) => { if (t === 'selected' || t === 'available') tab.value = t; });
 const error = ref('');
 const busy = ref('');
 const loading = ref(true);
 onMounted(() => loadAccount().catch((e) => { error.value = messageFor(e); }).finally(() => { loading.value = false; }));
 
-const items = computed(() => PRODUCTS.map((p) => {
+const products = computed(() => PRODUCTS.map((p) => {
   const svcs = services.value.filter((s) => p.match.some((m) => `${s.code} ${s.name}`.toLowerCase().includes(m)));
   const chosen = svcs.filter((s) => s.selected);
   return { ...p, svcs, selected: chosen.length > 0, locked: chosen.some((s) => s.locked) };
 }));
-const available = computed(() => items.value.filter((p) => !p.selected));
-const selected = computed(() => items.value.filter((p) => p.selected));
+const channels = computed(() => services.value.filter((s) => !isProductService(s)).map((s, i) => {
+  const k = CHANNELS.find((x) => `${s.code} ${s.name}`.toLowerCase().includes(x.match));
+  return {
+    key: `ch:${s.code}`, svcs: [s], tone: TONES[i % TONES.length],
+    title: k?.title ?? s.name, icon: k?.icon ?? 'channels',
+    text: k?.text ?? `Use ${s.name} to connect with and reach your customers.`,
+    selected: !!s.selected, locked: !!s.locked,
+  };
+}));
+
+// Selected: channels first (SMS, Emails, ...), then any selected products. Available: products first, then channels.
+const selected = computed(() => [...channels.value, ...products.value].filter((x) => x.selected));
+const available = computed(() => [...products.value, ...channels.value].filter((x) => !x.selected));
+const isChannels = computed(() => tab.value === 'selected');
 
 async function act(p, on) {
   error.value = '';
@@ -41,13 +57,22 @@ async function act(p, on) {
 
 <template>
   <header class="phead">
-    <Icon name="network" :size="76" class="mark" />
-    <div>
-      <h1>Products</h1>
-      <p>Explore and manage your products, with everything you need to configure and deliver your services in one place.</p>
-    </div>
-    <span class="grow"></span>
-    <button type="button" class="req-top" @click="tab = 'available'">Request Product</button>
+    <template v-if="isChannels">
+      <Icon name="channels" :size="76" class="mark" />
+      <div>
+        <h1>Channels</h1>
+        <p>Manage your communication channels and choose how you connect with and reach your customers.</p>
+      </div>
+    </template>
+    <template v-else>
+      <Icon name="network" :size="76" class="mark" />
+      <div>
+        <h1>Products</h1>
+        <p>Explore and manage your products, with everything you need to configure and deliver your services in one place.</p>
+      </div>
+      <span class="grow"></span>
+      <button type="button" class="req-top" @click="tab = 'available'">Request Product</button>
+    </template>
   </header>
 
   <div class="tabs" role="tablist">
@@ -79,6 +104,6 @@ async function act(p, on) {
         <button type="button" class="req-link" :disabled="busy === p.key" @click="act(p, false)">{{ busy === p.key ? 'Removing…' : 'Remove Product' }}<Icon name="chevright" :size="16" /></button>
       </div>
     </article>
-    <p v-if="!selected.length" class="sub left wide-note">No products selected yet. Pick one under “Available products”.</p>
+    <p v-if="!selected.length" class="sub left wide-note">Nothing selected yet. Pick one under “Available products”.</p>
   </div>
 </template>

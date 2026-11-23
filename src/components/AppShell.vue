@@ -10,7 +10,7 @@ const title = computed(() => route.meta.title ?? 'Home page');
 const open = ref(false); // sidebar expanded (labels shown)
 const menu = ref(false);
 const q = ref('');
-const isActive = (to) => route.path === to || (to !== '/' && route.path.startsWith(to + '/'));
+const isActive = (l) => route.path === l.to || (l.to !== '/' && route.path.startsWith(l.to + '/'));
 
 // Groups are separated by a divider, like the design.
 const groups = [
@@ -33,7 +33,7 @@ function toggle() { open.value = !open.value; localStorage.setItem('vaspro:nav',
       <button class="collapse" type="button" :aria-label="open ? 'Collapse menu' : 'Expand menu'" @click="toggle"><Icon name="chevrons" :size="16" /></button>
       <template v-for="(g, i) in groups" :key="i">
         <hr v-if="i" />
-        <RouterLink v-for="l in g" :key="l.to" :to="l.to" class="nav" :class="{ active: isActive(l.to) }" :title="l.label" :aria-label="l.label">
+        <RouterLink v-for="l in g" :key="l.to" :to="l.to" class="nav" :class="{ active: isActive(l) }" :title="l.label" :aria-label="l.label">
           <Icon :name="l.icon" :size="28" /><span>{{ l.label }}</span>
         </RouterLink>
       </template>

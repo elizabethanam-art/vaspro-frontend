@@ -1,0 +1,13 @@
+/* Tailwind CSS v4, added NEXT TO the existing hand-written styles in global.css (which stays as is).
+ *
+ * - No Tailwind "preflight" reset is imported, so nothing in global.css or the current design changes.
+ * - Only the theme variables and the utility classes are loaded, e.g. <div class="flex gap-4 p-6"> in any .vue/.astro file.
+ * - Tailwind lives in a cascade layer; global.css is un-layered, so where both set the same property on one element,
+ *   global.css wins. Use utilities on elements that don't already have a global.css class for that property.
+ * - Source files are scanned automatically (Tailwind v4 needs no content config).
+ *
+ * To go "all-in" on Tailwind later: replace the two imports below with  @import "tailwindcss";  (adds the preflight reset).
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
