@@ -2,10 +2,23 @@
 // Guide: "Get started as Business Owner" — a 3-step accordion.
 // Sending itself needs the messaging API, which is not in the API docs yet, so "Send message" is disabled for now.
 import { ref, computed, watch, onMounted } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import ChannelBar from '../../components/ChannelBar.vue';
 import Icon from '../../components/DashIcon.vue';
 import StepCard from '../../components/StepCard.vue';
-import { tenant, loadAccount } from '../../lib/account';
+import GuideEmail from '../../components/GuideEmail.vue';
+import { tenant, loadAccount, selectedServices } from '../../lib/account';
+
+// Channel being guided: ?channel=sms|email, otherwise the first of the account's selected channels (SMS by default).
+const route = useRoute();
+const router = useRouter();
+const has = (k) => selectedServices.value.some((s) => `${s.code} ${s.name}`.toLowerCase().includes(k));
+const channel = computed(() => {
+  const q = route.query.channel;
+  if (q === 'sms' || q === 'email') return q;
+  return !has('sms') && has('email') ? 'email' : 'sms';
+});
+const pick = (k) => router.replace({ path: route.path, query: { ...route.query, channel: k } });
 
 const openStep = ref(1); // accordion: one step open at a time
 const toggleStep = (n) => { openStep.value = openStep.value === n ? 0 : n; };
@@ -44,8 +57,9 @@ const segments = computed(() => (message.value.length ? Math.ceil(message.value.
 
 <template>
   <h1 class="page big">Get started as Business Owner</h1>
-  <ChannelBar variant="outline" />
+  <ChannelBar variant="outline" selectable :active="channel" @select="pick" />
 
+  <template v-if="channel === 'sms'">
   <StepCard :num="1" title="Send Your First Message" :open="openStep === 1" @toggle="toggleStep(1)">
     <p class="intro">Reach your audience instantly by creating and sending your first message. Share important updates, promotions, and announcements with your customers.</p>
     <div class="two">
@@ -117,4 +131,6 @@ const segments = computed(() => (message.value.length ? Math.ceil(message.value.
     </div>
     <RouterLink to="/guide/products" class="next-link">Explore products<Icon name="chevright" :size="16" /></RouterLink>
   </StepCard>
+  </template>
+  <GuideEmail v-else />
 </template>

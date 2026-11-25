@@ -494,3 +494,48 @@ input:focus,select:focus,.opt:focus-visible,.btn:focus-visible{outline:2px solid
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
+
+/* Guide · Email channel (additive; reuses .step, .compose, .feats, .chip) */
+.chip.active{box-shadow:0 0 0 3px #bfe8c8}
+.step .intro.tight{margin:14px 0 18px}
+.step .add-domain{margin-top:34px;height:52px;padding:0 30px;border-radius:3px;font-size:16px;font-weight:500}
+.mailprev{justify-self:center;width:min(100%,460px);border:1px solid #c9ced3;border-radius:14px;padding:22px 24px;background:#fff}
+.mp-row{display:flex;gap:14px;font-size:13px;color:#141e34;padding:8px 0;border-bottom:1px solid #eceff1;word-break:break-all}
+.mp-row span{width:42px;flex:none;color:#7b8794}
+.mp-sub{font-size:16px;font-weight:600;color:#141e34;margin:18px 0 12px}
+.mp-sub.empty,.mp-body.empty{color:#9ca3af}
+.mp-body{min-height:180px;font-size:14px;line-height:1.6;color:#141e34;white-space:pre-wrap;word-break:break-word}
+
+/* Products / Channels: extra tile tone */
+.ptile.green{background:#dcf7e0;color:#22a73f}
+
+/* Authenticate your Domain dialog (reuses .overlay/.modal/.m-foot) */
+.modal.dom{max-width:680px;padding:56px 56px 40px}
+.dom .fld{margin-top:34px}
+.dom .fld:first-of-type{margin-top:0}
+.dom label.lbl,.dom .lbl{display:block;font:500 17px Poppins;color:#374151;margin-bottom:12px}
+.dom input[type=text],.dom input[type=number]{width:100%;height:52px;padding:0 20px;border:1px solid #d9dde0;border-radius:6px;font:400 17px Poppins;color:#141e34;background:#fff}
+.dom input::placeholder{color:#9ca3af}
+.dom input:focus{outline:2px solid var(--green);outline-offset:0;border-color:var(--green)}
+.dom .hint{margin:12px 4px 0;font-size:15px;color:#8a949b}
+.dom .dkim{display:flex;gap:44px;margin:4px 0 20px}
+.dom .dkim label{display:inline-flex;align-items:center;gap:12px;font:400 17px Poppins;color:#7b8794;cursor:pointer}
+.dom .dkim input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:1px solid #6b7280;border-radius:50%;display:grid;place-items:center;margin:0;cursor:pointer}
+.dom .dkim input:checked{border-color:#22a73f}
+.dom .dkim input:checked::after{content:"";width:16px;height:16px;border-radius:50%;background:#22a73f}
+.dom .notice{display:flex;gap:14px;align-items:flex-start;padding:22px 24px;border:1px solid #7fcf92;border-radius:8px;background:#eef8f0;font-size:17px;line-height:1.55;color:#7b8794}
+.dom .notice .bang{flex:none;width:32px;height:32px;border-radius:50%;background:#22a73f;color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
+.dom .m-foot .go{min-width:286px}
+.dom .m-foot .go:not(:disabled){background:#22a73f}
+.dom .m-foot .go:not(:disabled):hover{background:#1c9136}
+@media(max-width:600px){.modal.dom{padding:52px 20px 28px}.dom .m-foot .go{min-width:0;flex:1}}
+
+/* Guide · Email · Broadcast cards */
+.opts2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;padding:0 64px;margin-top:40px}
+.ocard{border:1px solid #c9ced3;border-radius:16px;padding:32px 36px 36px;background:#fff}
+.ocard h4{display:flex;align-items:center;gap:22px;font-size:20px;font-weight:500;color:#141e34;margin-bottom:12px}
+.ocard .tile.round{width:64px;height:64px}
+.ocard p{font-size:16px;line-height:1.5;color:#7b8794;margin-bottom:18px}
+.ocard .ulink{color:#22a73f;font:500 17px Poppins;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
+.ocard .ulink:disabled{opacity:.55;cursor:not-allowed;text-decoration:none}
+@media(max-width:1000px){.opts2{grid-template-columns:1fr;gap:16px;padding:0}}

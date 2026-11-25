@@ -4,9 +4,10 @@ import { createRouter, createWebHistory, createMemoryHistory } from 'vue-router'
 const soon = () => import('./views/Placeholder.vue');
 const routes = [
   { path: '/', component: () => import('./views/Overview.vue'), meta: { title: 'Home page' } },
-  { path: '/guide/products', component: () => import('./views/Products.vue'), meta: { title: 'Guide' } },
-  { path: '/guide/channels', redirect: '/guide/products?tab=selected' },
-  { path: '/services', redirect: '/guide/products?tab=selected' }, // old URL
+  // Products and Channels are two pages built from one view (Products.vue), told apart by the `kind` prop.
+  { path: '/guide/products', component: () => import('./views/Products.vue'), props: { kind: 'products' }, meta: { title: 'Guide' } },
+  { path: '/guide/channels', component: () => import('./views/Products.vue'), props: { kind: 'channels' }, meta: { title: 'Guide' } },
+  { path: '/services', redirect: '/guide/products?tab=available' }, // old URL
   { path: '/guide', component: () => import('./views/Guide.vue'), meta: { title: 'Guide' } },
   { path: '/bulk-sms', component: () => import('./views/BulkSms.vue'), meta: { title: 'Bulk SMS' } },
   { path: '/contacts', component: () => import('./views/Contacts.vue'), meta: { title: 'Contacts' } },

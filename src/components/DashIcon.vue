@@ -37,6 +37,9 @@ const ICONS = {
   close: 'M18 6 6 18M6 6l12 12',
   tag: 'M3 12V3h9l9 9-9 9zM7.5 7.5h.01',
   phone: 'M7 2h10v20H7zM11 18h2',
+  ussd: 'M9 3 7 21M17 3l-2 18M4 8.5h17M3 15.5h17',
+  template: 'M3 4h18v16H3zM3 9h18M9 9v11',
+  contactbook: 'M6 3h12v18H6zM3 7h3M3 11h3M3 15h3M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4M9 16a3 3 0 0 1 6 0',
 };
 </script>
 
