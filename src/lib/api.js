@@ -6,12 +6,13 @@ import { ApiError } from './errors';
 const http = axios.create({ responseType: 'json' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function api(path, { method = 'GET', body, authRequired = false } = {}) {
+// `key`: pass the same Idempotency-Key to retry the same action (e.g. after a step-up); otherwise a fresh one is made.
+export async function api(path, { method = 'GET', body, authRequired = false, key } = {}) {
   const headers = { Accept: 'application/json' };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   // Every write needs an Idempotency-Key (new per action, reused when we retry the same request).
   // The TOTP challenge verification is the documented exception.
-  if (method !== 'GET' && !path.includes('/totp-challenges/')) headers['Idempotency-Key'] = crypto.randomUUID();
+  if (method !== 'GET' && !path.includes('/totp-challenges/')) headers['Idempotency-Key'] = key ?? crypto.randomUUID();
   const config = { url: path, method, headers, data: body, withCredentials: true, validateStatus: () => true }; // we map every status ourselves
 
   let res;

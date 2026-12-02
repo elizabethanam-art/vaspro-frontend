@@ -17,7 +17,7 @@ const routes = [
   { path: '/billing', component: soon, meta: { title: 'Billing' } },
   { path: '/notifications', component: soon, meta: { title: 'Notifications' } },
   { path: '/support', component: soon, meta: { title: 'Support' } },
-  { path: '/settings', component: soon, meta: { title: 'Settings' } },
+  { path: '/settings', component: () => import('./views/Settings.vue'), meta: { title: 'Settings' } },
 ];
 
 export const router = createRouter({

@@ -16,6 +16,7 @@ export function useGoogleAuth() {
     try {
       const { authorization_url, state } = await api('/v1/auth/google/authorizations', { method: 'POST' });
       sessionStorage.setItem('vaspro:google_state', state);
+      sessionStorage.setItem('vaspro:google_mode', 'signin');
       location.href = authorization_url;
     } catch (e) {
       googleError.value = e instanceof ApiError && e.code === 'VAL-4003' ? 'Google sign-in is not set up on the server yet.' : messageFor(e);

@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import Icon from './DashIcon.vue';
+import StepUpModal from './StepUpModal.vue';
 import { signOut } from '../lib/session';
 import { initials, loadAccount } from '../lib/account';
 
@@ -62,5 +63,6 @@ function toggle() { open.value = !open.value; localStorage.setItem('vaspro:nav',
         </RouterView>
       </main>
     </div>
+    <StepUpModal />
   </div>
 </template>

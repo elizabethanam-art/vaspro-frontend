@@ -539,3 +539,54 @@ input:focus,select:focus,.opt:focus-visible,.btn:focus-visible{outline:2px solid
 .ocard .ulink{color:#22a73f;font:500 17px Poppins;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
 .ocard .ulink:disabled{opacity:.55;cursor:not-allowed;text-decoration:none}
 @media(max-width:1000px){.opts2{grid-template-columns:1fr;gap:16px;padding:0}}
+
+/* Two-factor: shared bits */
+.linkbtn{background:none;border:0;padding:0;margin:0 8px;font:inherit;font-weight:600;color:inherit;text-decoration:underline;cursor:pointer}
+.linkbtn:disabled{opacity:.5;cursor:not-allowed}
+.qr{display:block;margin:12px auto}
+.codes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0;padding:14px;border:1px dashed var(--line);border-radius:8px;font:500 13px ui-monospace,Menlo,monospace;text-align:center;user-select:all}
+.hint{font-size:12px;color:var(--mute);text-align:center;margin:8px 0 14px}
+
+/* Step-up dialog */
+.modal.su{max-width:480px;padding:52px 40px 32px}
+.su .lbl{display:block;font:500 14px Poppins;color:#374151;margin:10px 0 8px}
+.su .su-in{width:100%;height:48px;padding:0 16px;border:1px solid #d9dde0;border-radius:6px;font:400 16px Poppins;color:#141e34}
+.su .su-in:focus{outline:2px solid var(--green);border-color:var(--green)}
+.su .su-info{font-size:13px;color:var(--mute);margin-top:10px}
+.su .su-alt{margin-top:14px;font-size:13px;color:#4b5563;display:flex;flex-wrap:wrap;gap:4px 12px}
+.su .su-alt .linkbtn{margin:0}
+.su .m-foot{margin-top:28px}
+.su .m-foot .go:not(:disabled){background:#22a73f}
+.su .m-foot .go:not(:disabled):hover{background:#1c9136}
+
+/* Settings */
+.sec{max-width:760px;margin-top:28px;padding:26px 30px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.sec h2{font-size:18px;font-weight:600;color:#141e34}
+.sec-p{margin-top:8px;font-size:14px;line-height:1.5;color:#64748b}
+.sec .pbtn{margin-top:18px}
+.sec-row{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:14px;flex-wrap:wrap}
+.sec-row .pbtn{margin-top:0}
+.sec-name{font-weight:600;color:#141e34}
+.sec-confirm{display:flex;align-items:center;gap:10px;font-size:14px;color:#334155;flex-wrap:wrap}
+.sec-confirm .pbtn{margin-top:0}
+.sec-enroll{max-width:360px;margin-top:10px}
+.sec-enroll .btn{height:44px;border-radius:8px;font-size:14px}
+.sec-enroll label{display:block;font-size:13px;color:#475569;margin:14px 0 6px}
+.sec-enroll input{width:100%;height:44px;padding:0 14px;border:1px solid #d9dde0;border-radius:6px;font:400 15px Poppins}
+.pbtn{height:44px;padding:0 22px;border:1px solid #22a73f;border-radius:8px;background:#22a73f;color:#fff;font:600 14px Poppins;cursor:pointer;transition:background-color .2s}
+.pbtn:hover:not(:disabled){background:#1c9136}
+.pbtn:disabled{opacity:.6;cursor:not-allowed}
+.pbtn.ghost{background:#fff;color:#334155;border-color:#cbd5e1}
+.pbtn.ghost:hover:not(:disabled){background:#f1f5f9}
+.pbtn.danger{background:#dc2626;border-color:#dc2626}
+.pbtn.danger:hover:not(:disabled){background:#b91c1c}
+.main .flash.left{margin-top:14px;text-align:left}
+.main .err.left{text-align:left}
+
+/* Customization: Payments branch cards (icon + title on one row, description below) */
+.center .opt.hd{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;min-height:150px;padding:24px 28px;text-align:left}
+.center .opt.hd .ohead{display:flex;align-items:center;gap:18px}
+.center .opt.hd .ohead svg{width:34px;height:34px;margin:0}
+.center .opt.hd .ohead span{font-size:20px;font-weight:600}
+.center .opt.hd small{font-size:14px;line-height:22px;font-weight:400;color:#4b5563}
+.center .opt.hd:not(.on) .ohead svg{color:#6bbf7d}

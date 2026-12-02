@@ -9,6 +9,9 @@ export const pending = {
   clear() { ss()?.removeItem(KEY); },
 };
 
+// Remembers (this tab only) that the user signs in with an authenticator app, so step-up asks for that code first.
+export const totpFlag = { set() { ss()?.setItem('vaspro:totp', '1'); }, get() { return ss()?.getItem('vaspro:totp') === '1'; } };
+
 // true  = after signing in, every account sees the Customization screens ONCE per browser (as in the Figma prototype:
 //         login -> Customization -> homepage). false = only people without an account see them.
 export const SHOW_CUSTOMIZATION_ONCE = true;
